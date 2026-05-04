@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slow Future | Giffoni Innovation Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/framer-motion-utils@1.2.0/dist/framer-motion-utils.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C8A96E',
+                        secondary: '#4A7C6F',
+                        'bg-dark': '#262626',
+                        'bg-cream': '#F2F2F2',
+                        ink: '#262626',
+                        paper: '#F9F9F9',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"DM Sans"', 'Outfit', 'sans-serif'],
+                        mono: ['"DM Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @layer base {
+            body { @apply font-sans bg-bg-dark text-paper antialiased scroll-smooth; }
+            h1, h2, h3, h4 { @apply font-serif; }
+        }
+        .italic-primary { @apply italic text-primary; }
+        .btn-primary { @apply px-10 py-5 bg-primary text-bg-dark rounded-full font-medium text-sm uppercase tracking-widest transition-all hover:scale-105 shadow-lg; }
+        .btn-outline { @apply px-10 py-5 border border-primary/20 rounded-full text-sm uppercase tracking-widest hover:border-primary/60 transition-colors; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { @apply bg-bg-dark; }
+        ::-webkit-scrollbar-thumb { @apply bg-primary/30 rounded-full hover:bg-primary/50; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-8">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-baseline gap-2">
+                <span class="font-serif text-2xl font-bold tracking-tight">Slow Future</span>
+                <span class="text-[10px] uppercase tracking-widest text-primary font-mono hidden sm:inline">by Giffoni Innovation Hub</span>
+            </div>
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#problem" class="text-sm uppercase tracking-widest text-paper/70 hover:text-primary transition-colors">Il Problema</a>
+                <a href="#framework" class="text-sm uppercase tracking-widest text-paper/70 hover:text-primary transition-colors">Framework</a>
+                <a href="#applications" class="text-sm uppercase tracking-widest text-paper/70 hover:text-primary transition-colors">Case Study</a>
+                <a href="mailto:luca@giffonihub.com" class="px-6 py-2 border border-primary/30 rounded-full text-xs uppercase tracking-widest hover:bg-primary hover:text-bg-dark transition-all duration-300">Richiedi Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center pt-32 pb-20 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #C8A96E 1px, transparent 0); background-size: 48px 48px;"></div>
+        <div class="container mx-auto px-6 text-center z-10">
+            <span class="inline-block text-primary font-mono text-xs uppercase tracking-[0.4em] mb-6">Un Framework Proprietario</span>
+            <h1 class="text-5xl md:text-8xl mb-8 leading-tight tracking-tight max-w-5xl mx-auto">
+                Il benessere generazionale <br> <span class="italic-primary">si misura.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-paper/60 max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                Slow Future è lo strumento scientifico di Giffoni Innovation Hub per misurare, interpretare e progettare la qualità dell'esperienza umana.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-24">
+                <a href="#framework" class="btn-primary flex items-center gap-2">Scopri il Framework <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                <a href="mailto:luca@giffonihub.com" class="btn-outline">Richiedi una Demo</a>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                <div class="h-[1px] w-24 bg-primary/30 mx-auto mb-8"></div>
+                <blockquote class="text-2xl md:text-3xl font-serif italic text-paper/90 leading-snug">
+                    "Abbiamo misurato la longevità in anni vissuti. <br class="hidden md:block">È ora di misurarla in esperienze che vale la pena vivere."
+                </blockquote>
+                <footer class="mt-4 text-xs font-mono uppercase tracking-widest text-primary/60">— Luca Tesauro, Giffoni Innovation Hub</footer>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section id="problem" class="py-24 border-t border-primary/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="p-8 border-l border-primary/10 hover:border-primary/40 transition-colors">
+                    <span class="text-mono text-primary/40 mb-4 block text-sm">01</span>
+                    <h3 class="text-2xl mb-4 text-paper">Il paradosso della generazione veloce</h3>
+                    <p class="text-paper/50 leading-relaxed text-sm">Le giovani generazioni sono la più connessa della storia. Eppure i dati mostrano ansia e disconnessione. La velocità non è il problema: è la mancanza di profondità.</p>
+                </div>
+                <div class="p-8 border-l border-primary/10 hover:border-primary/40 transition-colors">
+                    <span class="text-mono text-primary/40 mb-4 block text-sm">02</span>
+                    <h3 class="text-2xl mb-4 text-paper">Limiti dei modelli attuali</h3>
+                    <p class="text-paper/50 leading-relaxed text-sm">I framework tradizionali misurano reddito e salute. Non catturano la qualità dell'esperienza vissuta o la capacità di progettare il futuro reale.</p>
+                </div>
+                <div class="p-8 border-l border-primary/10 hover:border-primary/40 transition-colors">
+                    <span class="text-mono text-primary/40 mb-4 block text-sm">03</span>
+                    <h3 class="text-2xl mb-4 text-paper">La risposta di GIH</h3>
+                    <p class="text-paper/50 leading-relaxed text-sm">Dopo 10 anni di ricerca e 60+ di archivio comportamentale, abbiamo sviluppato il framework scientifico per misurare ciò che conta davvero.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SFI Index -->
+    <section id="framework" class="py-32 bg-bg-cream text-ink">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-20 items-center">
+                <div class="w-full lg:w-1/2">
+                    <span class="text-secondary font-mono text-xs uppercase tracking-widest mb-4 block">Metodologia Scientifica</span>
+                    <h2 class="text-4xl md:text-6xl mb-8 leading-tight">Lo Slow Future Index (SFI)</h2>
+                    <p class="text-xl text-ink/70 mb-12 font-light">Un indice composito 0–100 che misura la qualità attraverso cinque dimensioni fondamentali:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12" id="dimensions-list">
+                        <!-- Dimensions via JS -->
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2 flex flex-col items-center">
+                    <div class="relative w-full max-w-[500px] aspect-square mb-12 bg-white rounded-full p-10 border border-ink/10 shadow-2xl">
+                        <canvas id="sfiChart"></canvas>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
+                            <span id="scoreText" class="block text-4xl font-mono font-medium text-ink">67</span>
+                            <span class="text-[10px] uppercase tracking-widest opacity-40">SFI Score</span>
+                        </div>
+                    </div>
+                    <div id="profile-buttons" class="flex flex-wrap justify-center gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App & Cases -->
+    <section id="applications" class="py-32 border-y border-ink/5">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl mb-16">Applicazioni</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-secondary/5">
+                    <h4 class="text-xl mb-4">Corporate & HR</h4>
+                    <p class="text-ink/60 text-sm">Riduci il turnover dei talenti under 35 con una cultura aziendale di valore.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-secondary/5">
+                    <h4 class="text-xl mb-4">Fondazioni & PA</h4>
+                    <p class="text-ink/60 text-sm">Policy basate su dati reali. Esempio: Calascio Innovation Playground.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-secondary/5">
+                    <h4 class="text-xl mb-4">Ricerca & Università</h4>
+                    <p class="text-ink/60 text-sm">Studi longitudinali in collaborazione con ELIZA Lab (Napoli).</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-secondary/5">
+                    <h4 class="text-xl mb-4">Finance</h4>
+                    <p class="text-ink/60 text-sm">Segmentazione e engagement consapevole per nuovi target giovani.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why GIH -->
+    <section class="py-32 bg-bg-dark">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-6xl mb-12">Perché GIH</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                <div>
+                    <h4 class="text-5xl font-serif text-primary mb-2">22.100</h4>
+                    <p class="text-xs uppercase tracking-widest opacity-40">Partecipanti 2025</p>
+                </div>
+                <div>
+                    <h4 class="text-5xl font-serif text-primary mb-2">7.135</h4>
+                    <p class="text-xs uppercase tracking-widest opacity-40">Studenti Formati</p>
+                </div>
+                <div>
+                    <h4 class="text-5xl font-serif text-primary mb-2">21</h4>
+                    <p class="text-xs uppercase tracking-widest opacity-40">Startup Supportate</p>
+                </div>
+                <div>
+                    <h4 class="text-5xl font-serif text-primary mb-2">60+</h4>
+                    <p class="text-xs uppercase tracking-widest opacity-40">Anni di Archivio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="py-32 bg-bg-cream text-ink">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-ink/10 rounded-[40px] overflow-hidden">
+                <div class="p-12 border-b md:border-b-0 md:border-r border-ink/10">
+                    <h4 class="text-xs uppercase tracking-widest mb-4 opacity-50">Esplora</h4>
+                    <h2 class="text-4xl mb-8">da €15k</h2>
+                    <p class="text-sm opacity-70 italic mb-8 font-mono lowercase">(Survey SFI, Report Dimensionale, Briefing)</p>
+                    <a href="mailto:luca@giffonihub.com" class="block w-full py-4 text-center border border-ink/20 rounded-full text-xs uppercase font-medium">Contattaci</a>
+                </div>
+                <div class="p-12 bg-ink text-paper relative z-10 shadow-2xl">
+                    <h4 class="text-xs uppercase tracking-widest mb-4 opacity-50">Comprendi</h4>
+                    <h2 class="text-4xl mb-8">da €35k</h2>
+                    <p class="text-sm opacity-70 italic mb-8 font-mono lowercase">(Workshop, Report Integrato, Roadmap)</p>
+                    <a href="mailto:luca@giffonihub.com" class="block w-full py-4 text-center bg-primary text-bg-dark rounded-full text-xs uppercase font-bold">Inizia ora</a>
+                </div>
+                <div class="p-12">
+                    <h4 class="text-xs uppercase tracking-widest mb-4 opacity-50">Trasforma</h4>
+                    <h2 class="text-4xl mb-8">da €80k</h2>
+                    <p class="text-sm opacity-70 italic mb-8 font-mono lowercase">(Programma Annuale, Co-design, Certificazione)</p>
+                    <a href="mailto:luca@giffonihub.com" class="block w-full py-4 text-center border border-ink/20 rounded-full text-xs uppercase font-medium">Contattaci</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-40 text-center relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+             <h2 class="text-5xl md:text-8xl mb-12">Misuriamo ciò che <span class="italic-primary">conta.</span></h2>
+             <div class="flex flex-col sm:flex-row gap-8 justify-center mb-16">
+                <a href="mailto:luca@giffonihub.com" class="btn-primary">Scrivici</a>
+                <a href="https://doi.org/10.5281/zenodo.19091886" class="btn-outline">Paper Zenodo</a>
+             </div>
+             <p class="text-[10px] opacity-30 uppercase tracking-[0.2em] max-w-sm mx-auto p-6 bg-white/5 rounded-xl">
+                Giffoni Innovation Hub S.r.l. <br> P.IVA 07962601212 | luca@giffonihub.com
+             </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] opacity-30 uppercase font-mono tracking-widest">
+            <span>Slow Future by GIH</span>
+            <span>© 2025 ALL RIGHTS RESERVED</span>
+            <a href="https://www.linkedin.com/company/giffonihub/">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.replace('bg-transparent', 'bg-bg-dark/95');
+                nav.classList.replace('py-8', 'py-4');
+                nav.classList.add('border-b', 'border-primary/10', 'backdrop-blur-md');
+            } else {
+                nav.classList.replace('bg-bg-dark/95', 'bg-transparent');
+                nav.classList.replace('py-4', 'py-8');
+                nav.classList.remove('border-b', 'border-primary/10', 'backdrop-blur-md');
+            }
+        });
+
+        // Dimensions Data
+        const dimensions = [
+            { name: 'Time Experience', desc: 'Controllo del tempo e bilanciamento tra produttività e riposo.', icon: 'clock' },
+            { name: 'Meaningful Connection', desc: 'Qualità delle relazioni e senso di appartenenza a comunità reali.', icon: 'users' },
+            { name: 'Future Agency', desc: 'Capacità di costruire attivamente il proprio futuro.', icon: 'navigation' },
+            { name: 'Existential Wellbeing', desc: 'Senso di scopo e coerenza valoriale nella propria vita.', icon: 'flame' },
+            { name: 'Experience Ecology', desc: 'Rapporto con l\'ambiente fisico e digitale; digital wellbeing.', icon: 'leaf' }
+        ];
+
+        const dimList = document.getElementById('dimensions-list');
+        dimensions.forEach(d => {
+            dimList.innerHTML += `
+                <div class="group">
+                    <div class="flex items-center gap-4 mb-3 text-secondary">
+                        <i data-lucide="${d.icon}" class="w-5 h-5"></i>
+                        <h4 class="font-serif text-lg">${d.name}</h4>
+                    </div>
+                    <p class="text-ink/60 text-sm leading-relaxed">${d.desc}</p>
+                </div>
+            `;
+        });
+        lucide.createIcons();
+
+        // Chart & Profiles
+        const profiles = [
+            { name: "Default Framework", values: [72, 58, 65, 80, 61], color: '#C8A96E' },
+            { name: "Urbano", values: [55, 50, 70, 60, 45], color: '#A98B5E' },
+            { name: "Studente", values: [65, 72, 55, 68, 58], color: '#4A7C6F' },
+            { name: "Periferia", values: [48, 62, 40, 55, 38], color: '#7C4A4A' }
+        ];
+
+        let currentProfile = 0;
+        const ctx = document.getElementById('sfiChart').getContext('2d');
+        let chart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: dimensions.map(d => d.name),
+                datasets: [{
+                    data: profiles[0].values,
+                    backgroundColor: 'rgba(200, 169, 110, 0.2)',
+                    borderColor: '#C8A96E',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#C8A96E'
+                }]
+            },
+            options: {
+                scales: { r: { min: 0, max: 100, ticks: { display: false }, grid: { color: 'rgba(38,38,38,0.1)' }, angleLines: { color: 'rgba(38,38,38,0.1)' } } },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        const btnContainer = document.getElementById('profile-buttons');
+        profiles.forEach((p, i) => {
+            const btn = document.createElement('button');
+            btn.className = `px-6 py-2 rounded-full text-[10px] uppercase tracking-widest transition-all ${i === 0 ? 'bg-ink text-paper' : 'bg-ink/5'}`;
+            btn.innerText = p.name;
+            btn.onclick = () => {
+                currentProfile = i;
+                const score = Math.round(p.values.reduce((a, b) => a + b) / 5);
+                document.getElementById('scoreText').innerText = score;
+                chart.data.datasets[0].data = p.values;
+                chart.data.datasets[0].borderColor = p.color;
+                chart.data.datasets[0].backgroundColor = p.color + '33';
+                chart.update();
+                Array.from(btnContainer.children).forEach((b, idx) => b.className = `px-6 py-2 rounded-full text-[10px] uppercase tracking-widest transition-all ${idx === i ? 'bg-ink text-paper' : 'bg-ink/5'}`);
+            };
+            btnContainer.appendChild(btn);
+        });
+    </script>
+</body>
+</html>
